@@ -1,0 +1,159 @@
+name: Agent CI
+
+on:
+  push:
+    branches:
+      - 'ci/**'
+  workflow_dispatch:
+    inputs:
+      command:
+        description: 'Optional custom shell command to run instead of auto-detected checks'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout snapshot
+        uses: actions/checkout@v4
+
+      - name: Detect project stack
+        id: detect
+        shell: bash
+        run: |
+          has_root_node=false
+          has_frontend_node=false
+          has_root_python=false
+          has_backend_python=false
+          has_custom_script=false
+
+          [ -f ".femi-ci.sh" ] && has_custom_script=true
+          [ -f "package.json" ] && has_root_node=true
+          [ -f "frontend/package.json" ] && has_frontend_node=true
+          if [ -f "requirements.txt" ] || [ -f "pyproject.toml" ]; then
+            has_root_python=true
+          fi
+          if [ -f "backend/requirements.txt" ] || [ -f "backend/pyproject.toml" ]; then
+            has_backend_python=true
+          fi
+
+          echo "custom_script=$has_custom_script" >> "$GITHUB_OUTPUT"
+          echo "root_node=$has_root_node" >> "$GITHUB_OUTPUT"
+          echo "frontend_node=$has_frontend_node" >> "$GITHUB_OUTPUT"
+          echo "root_python=$has_root_python" >> "$GITHUB_OUTPUT"
+          echo "backend_python=$has_backend_python" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node.js
+        if: steps.detect.outputs.root_node == 'true' || steps.detect.outputs.frontend_node == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python
+        if: steps.detect.outputs.root_python == 'true' || steps.detect.outputs.backend_python == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run custom dispatch command
+        if: github.event_name == 'workflow_dispatch' && inputs.command != ''
+        shell: bash
+        run: ${{ inputs.command }}
+
+      - name: Run repo .femi-ci.sh override
+        if: steps.detect.outputs.custom_script == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.command != '')
+        shell: bash
+        run: bash .femi-ci.sh
+
+      - name: Verify root Node.js project
+        if: steps.detect.outputs.custom_script == 'false' && steps.detect.outputs.root_node == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.command != '')
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+          # Ensure native Rollup binary is present on Linux runners when package-lock was generated elsewhere
+          if [ -f node_modules/rollup/package.json ]; then
+            ROLLUP_VER="$(node -p "require('./node_modules/rollup/package.json').version")"
+            npm install --no-save --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@${ROLLUP_VER}" || true
+          fi
+
+          has_script() {
+            node -e "const s=(require('./package.json').scripts||{})[process.argv[1]]; process.exit(s && !s.includes('no test specified') ? 0 : 1)" "$1"
+          }
+
+          if has_script lint; then
+            echo "::group::npm run lint"
+            npm run lint
+            echo "::endgroup::"
+          fi
+
+          if has_script test; then
+            echo "::group::npm test"
+            npm test
+            echo "::endgroup::"
+          fi
+
+          if has_script build; then
+            echo "::group::npm run build"
+            npm run build
+            echo "::endgroup::"
+          fi
+
+      - name: Verify frontend/ Node.js project
+        if: steps.detect.outputs.custom_script == 'false' && steps.detect.outputs.frontend_node == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.command != '')
+        shell: bash
+        working-directory: frontend
+        run: |
+          set -euo pipefail
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+          has_script() {
+            node -e "const s=(require('./package.json').scripts||{})[process.argv[1]]; process.exit(s && !s.includes('no test specified') ? 0 : 1)" "$1"
+          }
+
+          if has_script lint; then npm run lint; fi
+          if has_script test; then npm test; fi
+          if has_script build; then npm run build; fi
+
+      - name: Verify Python project
+        if: steps.detect.outputs.custom_script == 'false' && (steps.detect.outputs.root_python == 'true' || steps.detect.outputs.backend_python == 'true') && !(github.event_name == 'workflow_dispatch' && inputs.command != '')
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY_DIR="."
+          if [ "${{ steps.detect.outputs.backend_python }}" = "true" ] && [ "${{ steps.detect.outputs.root_python }}" = "false" ]; then
+            PY_DIR="backend"
+          fi
+          cd "$PY_DIR"
+          python -m venv .venv
+          source .venv/bin/activate
+          pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          elif [ -f pyproject.toml ]; then
+            pip install -e .
+          fi
+          if find . -maxdepth 3 \( -name 'test_*.py' -o -name '*_test.py' \) -not -path './.venv/*' | grep -q .; then
+            pip install pytest
+            pytest
+          else
+            python -m compileall -q -x '.venv' .
+          fi
