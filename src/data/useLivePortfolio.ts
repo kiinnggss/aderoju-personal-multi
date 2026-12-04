@@ -10,7 +10,7 @@ import {
   type EngineeringBuild,
 } from "./personalData";
 
-const STORAGE_KEY = "aderoju_cms_demo_v2";
+const STORAGE_KEY = "aderoju_cms_demo_v3";
 
 interface CmsBuildRaw {
   id: string;

@@ -282,21 +282,21 @@ export function MultiPagePersonal({
                 <div className="lg:col-span-5">
                   <div className="relative rounded-2xl overflow-hidden border border-slate-800 bg-[#0E141B] shadow-2xl">
                     <img
-                      src="./images/hero-inverter-wall.jpg"
-                      alt="10 kVA hybrid solar inverter wall installation"
+                      src="./images/real-hero-solar.jpg"
+                      alt="Solar power installation by Engr. Aderoju Oluwatosin Olawuyi"
                       className="w-full aspect-[4/3] object-cover"
                     />
                     <div className="absolute bottom-3 left-3 right-3 rounded-xl border border-white/10 bg-[#090D12]/90 backdrop-blur-md p-3 flex items-center justify-between gap-2">
                       <div>
                         <p className="font-mono text-[10px] uppercase text-amber-400">
-                          Signature Build · Lekki
+                          Aderoju Energy Systems LTD
                         </p>
                         <p className="text-xs font-semibold text-white">
-                          10 kVA Hybrid · 15.36 kWh LiFePO4
+                          Hybrid, Off-Grid &amp; On-Grid Solar Engineering
                         </p>
                       </div>
                       <span className="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
-                        6.6 kWp
+                        EST. 2018
                       </span>
                     </div>
                   </div>
