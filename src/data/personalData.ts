@@ -45,26 +45,26 @@ export interface ApplianceItem {
 }
 
 export const PROFILE = {
-  name: "Aderoju",
-  fullName: "Engr. Aderoju",
+  name: "Engr. Aderoju",
+  fullName: "Engr. Aderoju Oluwatosin Olawuyi",
   title: "Electrical & Solar Systems Engineer",
-  subtitle: "Founder & Principal Field Engineer",
-  location: "Lagos, Nigeria",
-  bio: "I design and commission hybrid solar plants, LiFePO4 battery banks, and three-phase electrical systems for homes, medical clinics, and commercial buildings.",
+  subtitle: "Founder & CEO · Aderoju Energy Systems LTD",
+  location: "New Garage, Ibadan · Lagos & Southwest Nigeria",
+  bio: "Professionally trained electrical engineer and Founder of Aderoju Energy Systems LTD. Since 2018, I have designed and commissioned hybrid, off-grid, and on-grid solar plants, lithium and tubular inverter systems, switchboard upgrades, and smart electrical installations across Ibadan, Lagos, Ogbomoso, and Abeokuta.",
   extendedBio:
-    "Over the past nine years, I have focused on one problem: building power systems that remain safe, tidy, and predictable long after handover. Too many installations fail early because of guessed load numbers, undersized conductors, or skipped earthing. Whether I am engineering a 15 kVA three-phase clinic plant or rebuilding a legacy distribution board, I treat every wall and panel like an instrument that should still make sense five years later.",
-  email: "aderoju@aderojupower.com",
-  phone: "+234 803 412 8890",
-  whatsappNumber: "2348034128890",
-  linkedinUrl: "https://linkedin.com",
-  companyName: "Aderoju Power Systems",
-  companyUrl: "https://kiinnggss.github.io/aderoju-portfolio/",
+    "My engineering practice began as Aderoju Electrical/Mechanical Contractor, delivering precision residential and commercial electrical installations. Through steady field work and innovation since 2018, that foundation evolved into Aderoju Energy Systems LTD, expanding from conventional conduit wiring and switchboard engineering into advanced hybrid solar, lithium storage, smart home lighting, solar water pumping, and automatic changeover systems.",
+  email: "aomecontractors@gmail.com",
+  phone: "+234 813 546 3210",
+  whatsappNumber: "2348135463210",
+  linkedinUrl: "https://www.aderojuenergy.com/about",
+  companyName: "Aderoju Energy Systems LTD",
+  companyUrl: "https://www.aderojuenergy.com/",
 };
 
 export const METRICS = [
   { value: "420+ kW", label: "Solar Capacity Commissioned" },
   { value: "160+", label: "Systems Designed & Built" },
-  { value: "9+ Years", label: "Hands-On Field Engineering" },
+  { value: "8+ Years", label: "Electrical & Solar Practice (Since 2018)" },
   { value: "< 2 Ω", label: "Target Earth Resistance" },
 ];
 
@@ -253,36 +253,25 @@ export const BUILDS: EngineeringBuild[] = [
 export const CAREER_TIMELINE: CareerMilestone[] = [
   {
     period: "2021 — Present",
-    role: "Founder & Principal Systems Engineer",
-    organization: "Aderoju Power Systems",
+    role: "Founder & CEO",
+    organization: "Aderoju Energy Systems LTD (Ibadan, Oyo State)",
     summary:
-      "Founded my own solar and electrical engineering practice, leading architecture, load audits, and commissioning across residential and commercial projects.",
+      "Evolved the practice into Aderoju Energy Systems LTD, leading hybrid, off-grid, and on-grid solar power systems, lithium storage, smart home lighting, and commercial electrical engineering across Ibadan, Lagos, Ogbomoso, and Abeokuta.",
     highlights: [
-      "Commissioned 420+ kW of residential and commercial solar capacity",
-      "Standardized neat trunking, ferruled boards, and earth-loop testing across every crew",
-      "Transitioned legacy lead-acid clients to 48V LiFePO4 hybrid architectures",
+      "Commissioned residential and commercial solar and inverter plants across Southwest Nigeria",
+      "Standardized switchboard retrofits, surge protection, and clean conduit finishes",
+      "Built 24-hour emergency electrical fault diagnosis and aftercare support",
     ],
   },
   {
     period: "2018 — 2021",
-    role: "Lead Solar & Inverter Commissioning Engineer",
-    organization: "Independent & Commercial Field Practice",
+    role: "Founder & Principal Electrical Engineer",
+    organization: "Aderoju Electrical/Mechanical Contractor",
     summary:
-      "Led multi-kVA hybrid inverter builds, three-phase changeover systems, and diagnostic rescue work for clinics, offices, and private residences.",
+      "Founded Aderoju Electrical/Mechanical Contractor, delivering code-compliant conduit and surface wiring, generator automatic changeover panels, tubular and lithium inverter backup, and mechanical-electrical installations.",
     highlights: [
-      "Engineered zero-dropout backup topologies for diagnostic laboratories",
-      "Built repeatable clamp-meter load audit workflows to stop chronic undersizing",
-    ],
-  },
-  {
-    period: "2016 — 2018",
-    role: "Electrical Installation & Panel Engineer",
-    organization: "Residential & Commercial Construction",
-    summary:
-      "Focused on first-fix and second-fix conduit wiring, distribution board dressing, earthing systems, and fault tracing on new builds.",
-    highlights: [
-      "Developed strict circuit labeling and phase-balancing habits",
-      "Completed field safety and surge-protection training across Schneider and ABB gear",
+      "Delivered full first-fix and second-fix wiring for new builds and renovations",
+      "Transitioned residential and business clients from legacy generators to clean solar backup",
     ],
   },
 ];

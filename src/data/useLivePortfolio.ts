@@ -10,7 +10,7 @@ import {
   type EngineeringBuild,
 } from "./personalData";
 
-const STORAGE_KEY = "aderoju_cms_demo_v1";
+const STORAGE_KEY = "aderoju_cms_demo_v2";
 
 interface CmsBuildRaw {
   id: string;
@@ -67,13 +67,15 @@ export interface LivePortfolioData {
   isSyncedFromCms: boolean;
 }
 
+const DEFAULT_PORTRAIT = "./images/aderoju-portrait.png";
+
 function readLiveData(): LivePortfolioData {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
       return {
         profile: PROFILE,
-        portraitUrl: "",
+        portraitUrl: DEFAULT_PORTRAIT,
         metrics: METRICS,
         builds: BUILDS,
         milestones: CAREER_TIMELINE,
@@ -159,7 +161,7 @@ function readLiveData(): LivePortfolioData {
 
     return {
       profile,
-      portraitUrl: p.portraitUrl || "",
+      portraitUrl: p.portraitUrl || DEFAULT_PORTRAIT,
       metrics,
       builds: builds.length > 0 ? builds : BUILDS,
       milestones,
@@ -169,7 +171,7 @@ function readLiveData(): LivePortfolioData {
   } catch {
     return {
       profile: PROFILE,
-      portraitUrl: "",
+      portraitUrl: DEFAULT_PORTRAIT,
       metrics: METRICS,
       builds: BUILDS,
       milestones: CAREER_TIMELINE,
