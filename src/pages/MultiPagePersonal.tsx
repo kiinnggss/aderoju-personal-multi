@@ -8,10 +8,10 @@ import {
   Building2,
   CheckCircle2,
   Cpu,
-  Linkedin,
   Mail,
   MapPin,
   MessageCircle,
+  PlayCircle,
   ShieldCheck,
   Sun,
   Wrench,
@@ -249,20 +249,20 @@ export function MultiPagePersonal({
                   <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-amber-300 mb-6">
                     {PROFILE.subtitle} · {PROFILE.location}
                   </div>
-                  <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.05] mb-4">
+                  <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.06] mb-4">
                     {PROFILE.fullName}
                   </h1>
-                  <p className="font-mono text-sm sm:text-base text-amber-400 mb-5">
+                  <p className="font-mono text-xs sm:text-base text-amber-400 mb-5">
                     {PROFILE.title}
                   </p>
-                  <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8">
+                  <p className="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-7">
                     {PROFILE.bio}
                   </p>
-                  <div className="flex flex-wrap gap-3.5">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                     <button
                       type="button"
                       onClick={() => onNavigate("builds")}
-                      className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-400 transition cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-400 transition cursor-pointer"
                     >
                       Selected Builds
                       <ArrowRight className="h-4 w-4" />
@@ -271,7 +271,7 @@ export function MultiPagePersonal({
                       href={PROFILE.companyUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-100 hover:border-amber-500/60 transition"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-100 hover:border-amber-500/60 transition"
                     >
                       Visit {PROFILE.companyName}
                       <ArrowUpRight className="h-4 w-4 text-amber-400" />
@@ -280,22 +280,22 @@ export function MultiPagePersonal({
                 </div>
 
                 <div className="lg:col-span-5">
-                  <div className="relative rounded-2xl overflow-hidden border border-slate-800 bg-[#0E141B] shadow-2xl">
+                  <div className="relative mx-auto max-w-[320px] sm:max-w-md lg:max-w-none rounded-2xl overflow-hidden border border-slate-800 bg-[#0E141B] shadow-2xl">
                     <img
-                      src="./images/real-hero-solar.jpg"
-                      alt="Solar power installation by Engr. Aderoju Oluwatosin Olawuyi"
-                      className="w-full aspect-[4/3] object-cover"
+                      src={portraitUrl}
+                      alt={PROFILE.fullName}
+                      className="w-full aspect-[4/5] object-cover object-top"
                     />
                     <div className="absolute bottom-3 left-3 right-3 rounded-xl border border-white/10 bg-[#090D12]/90 backdrop-blur-md p-3 flex items-center justify-between gap-2">
-                      <div>
-                        <p className="font-mono text-[10px] uppercase text-amber-400">
-                          Aderoju Energy Systems LTD
+                      <div className="min-w-0">
+                        <p className="font-mono text-[10px] uppercase text-amber-400 truncate">
+                          Founder &amp; CEO
                         </p>
-                        <p className="text-xs font-semibold text-white">
-                          Hybrid, Off-Grid &amp; On-Grid Solar Engineering
+                        <p className="text-xs font-semibold text-white truncate">
+                          {PROFILE.companyName}
                         </p>
                       </div>
-                      <span className="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+                      <span className="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300 shrink-0">
                         EST. 2018
                       </span>
                     </div>
@@ -395,7 +395,7 @@ export function MultiPagePersonal({
                     onClick={() => onNavigate("builds", b.slug)}
                     className="group cursor-pointer rounded-2xl border border-slate-200 bg-white overflow-hidden hover:border-slate-400 hover:shadow-md transition"
                   >
-                    <div className="aspect-[16/10] bg-slate-900 overflow-hidden">
+                    <div className="aspect-[4/4] sm:aspect-[4/3] bg-slate-900 overflow-hidden">
                       <img
                         src={b.image}
                         alt={b.title}
@@ -516,7 +516,7 @@ export function MultiPagePersonal({
                     onClick={() => onNavigate("builds", build.slug)}
                     className="group cursor-pointer rounded-2xl border border-slate-200 bg-white overflow-hidden hover:border-slate-400 hover:shadow-lg transition"
                   >
-                    <div className="aspect-[16/10] bg-slate-900 overflow-hidden relative">
+                    <div className="aspect-[4/4] sm:aspect-[4/3] bg-slate-900 overflow-hidden relative">
                       <img
                         src={build.image}
                         alt={build.title}
@@ -792,13 +792,13 @@ export function MultiPagePersonal({
                   <span className="font-mono">{PROFILE.phone} (WhatsApp)</span>
                 </a>
                 <a
-                  href={PROFILE.linkedinUrl}
+                  href={PROFILE.tiktokUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-3 text-slate-200 hover:text-amber-400"
                 >
-                  <Linkedin className="h-4 w-4 text-amber-400" />
-                  <span>LinkedIn Profile</span>
+                  <PlayCircle className="h-4 w-4 text-amber-400" />
+                  <span>TikTok ({PROFILE.tiktokHandle})</span>
                 </a>
                 <div className="flex items-center gap-3 text-slate-400">
                   <MapPin className="h-4 w-4 text-amber-400" />

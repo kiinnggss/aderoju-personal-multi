@@ -344,7 +344,7 @@ export default function App() {
         />
       </main>
 
-      <footer className="bg-[#06090D] border-t border-slate-800/90 text-slate-500 py-8">
+      <footer className="bg-[#06090D] border-t border-slate-800/90 text-slate-500 pt-8 pb-20 sm:pb-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4 text-xs">
           <span>
             © {new Date().getFullYear()} {profile.fullName} · {profile.title}

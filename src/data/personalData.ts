@@ -56,15 +56,16 @@ export const PROFILE = {
   email: "aomecontractors@gmail.com",
   phone: "+234 813 546 3210",
   whatsappNumber: "2348135463210",
-  linkedinUrl: "https://www.aderojuenergy.com/about",
+  tiktokUrl: "https://www.tiktok.com/@aderojuenergy",
+  tiktokHandle: "@aderojuenergy",
   companyName: "Aderoju Energy Systems LTD",
   companyUrl: "https://www.aderojuenergy.com/",
 };
 
 export const METRICS = [
-  { value: "Since 2018", label: "Operating in Electrical & Solar" },
+  { value: "Since 2018", label: "Active in Electrical & Solar" },
   { value: "8+ Years", label: "Hands-On Field Engineering" },
-  { value: "7 Core Areas", label: "Solar, Inverters, Wiring & ATS" },
+  { value: "Ibadan · Lagos", label: "Oyo, Ogun & Southwest Coverage" },
   { value: "24/7", label: "Emergency Fault Response" },
 ];
 
@@ -121,39 +122,39 @@ export const DISCIPLINES: EngineeringDiscipline[] = [
 
 export const BUILDS: EngineeringBuild[] = [
   {
-    slug: "hybrid-offgrid-solar-systems",
-    title: "Hybrid, Off-Grid & On-Grid Solar Power Systems",
-    role: "Lead Solar & Electrical Engineer",
+    slug: "residential-hybrid-solar-deployment",
+    title: "Residential Hybrid Solar & Roof Array Deployment",
+    role: "Lead Design & Commissioning",
     location: "Ibadan & Lagos, Nigeria",
     category: "Solar",
     year: "2026",
     image: "./images/real-hybrid-solar.jpg",
-    inverterSpec: "Hybrid / Off-Grid",
-    storageSpec: "Lithium & Tubular",
-    solarSpec: "Monocrystalline PV",
+    inverterSpec: "Hybrid MPPT",
+    storageSpec: "Lithium Storage",
+    solarSpec: "Rooftop PV Array",
     outcomeMetric: "Clean 24/7 Power",
     summary:
-      "Turnkey hybrid, off-grid, and on-grid solar power systems designed to slash fuel bills and keep homes and businesses running continuously.",
+      "Full rooftop solar array and hybrid inverter deployment engineered to cut daily generator dependence while maintaining seamless automatic backup.",
     constraints:
-      "High grid instability and rising diesel costs required dependable solar generation paired with safe surge protection and clean rooftop mounting.",
+      "Unstable utility supply and high fuel spend required dependable daytime solar harvesting paired with safe AC/DC surge isolation.",
     engineeringDecisions:
-      "Engineered end-to-end site sizing, matched PV strings to hybrid MPPT inverters, integrated lithium storage, and commissioned full AC/DC protection with aftercare support.",
+      "Completed roof orientation and load audit, matched PV strings to hybrid MPPT windows, integrated lithium storage, and installed clean conduit runs.",
     measuredResult:
-      "Immediate drop in generator dependence with consistent daytime solar power, automatic backup recovery, and full handover documentation.",
+      "Immediate drop in generator runtime with reliable daytime solar generation and quiet overnight autonomy.",
     hardwareStack: [
-      "Hybrid / Off-Grid Solar Inverter Platform",
-      "High-Efficiency Monocrystalline Solar Panels",
-      "Lithium / Tubular Deep-Cycle Storage Bank",
+      "Hybrid Solar Inverter Platform",
+      "High-Efficiency Monocrystalline Panels",
+      "Deep-Cycle Lithium Storage Bank",
       "AC/DC Surge Protection & Rotary Isolators",
     ],
     commissioningChecks: [
-      "Site design, roof rail mounting, and string voltage verification",
-      "Full load testing and client handover documentation",
+      "Roof rail structural mounting and string voltage verification",
+      "Full load test and client handover documentation",
     ],
   },
   {
-    slug: "lithium-tubular-inverter-backup",
-    title: "Lithium & Tubular Inverter Backup Installations",
+    slug: "lithium-tubular-backup-commissioning",
+    title: "Home & Office Inverter & Battery Bank Commissioning",
     role: "Founder & Principal Engineer",
     location: "New Garage, Ibadan & Oyo State",
     category: "Inverters",
@@ -164,58 +165,58 @@ export const BUILDS: EngineeringBuild[] = [
     solarSpec: "Solar-Ready Bus",
     outcomeMetric: "Uninterrupted Backup",
     summary:
-      "Professionally sized inverter and battery backup systems engineered for fast recovery, clean circuit separation, and long battery life.",
+      "Measured-load inverter and battery installation with separated backup circuits so essential appliances stay powered without stressing the battery bank.",
     constraints:
-      "Clients needed quiet, reliable backup power without premature battery degradation caused by overloaded circuits or poor charging setups.",
+      "Oversized kitchen or heavy loads tied into backup circuits frequently cause early battery failure and inverter trips.",
     engineeringDecisions:
-      "Measured real appliance loads before sizing, separated heavy loads from backup circuits, calibrated charge profiles for lithium or tubular banks, and mounted tidy wall enclosures.",
+      "Profiled real appliance draw, isolated essential backup loads onto a dedicated sub-circuit, and calibrated inverter charging profiles for lithium or tubular banks.",
     measuredResult:
-      "Smooth uninterrupted backup across essential lighting, refrigeration, and office equipment backed by installation warranty and maintenance.",
+      "Fast recovery on grid return, clean wall layout, and stable backup runtime backed by warranty and aftercare.",
     hardwareStack: [
       "Pure Sine-Wave Inverter / Charger",
-      "LiFePO4 Lithium or Tubular Battery Bank",
+      "Lithium or Tubular Battery Bank",
       "Dedicated Backup Sub-Distribution Circuit",
-      "Battery Protection & DC Isolator Gear",
+      "DC Isolator & Battery Protection Gear",
     ],
     commissioningChecks: [
-      "Charge/discharge voltage calibration verified on site",
-      "Warranty registration and preventative maintenance schedule",
+      "Charge and low-voltage cut-off thresholds verified on site",
+      "Warranty handover and preventative maintenance plan",
     ],
   },
   {
-    slug: "switchboard-upgrades-distribution",
-    title: "Switchboard Upgrades, Wiring & Load Balancing",
+    slug: "commercial-switchboard-retrofit",
+    title: "Switchboard Retrofit, Surge Protection & Phase Balancing",
     role: "Lead Electrical Engineer",
     location: "Ibadan, Lagos & Abeokuta",
     category: "Electrical",
     year: "2025",
     image: "./images/real-switchboard.jpg",
     inverterSpec: "DB Retrofit",
-    storageSpec: "Surge Protection",
+    storageSpec: "Class-II SPD",
     solarSpec: "Balanced Phases",
     outcomeMetric: "Code-Compliant Safety",
     summary:
-      "Distribution board retrofits, conduit and surface wiring, surge protection, and phase load rebalancing for residential and commercial buildings.",
+      "Full distribution board modernization with surge protection, neat conduit dressing, and three-phase load rebalancing for growing buildings.",
     constraints:
-      "Aging panels, unbalanced loads, and missing surge protection caused frequent breaker trips and left electrical systems unsafe for expansion.",
+      "Aging legacy switchboards with unbalanced phases and missing surge arrestors caused recurring breaker trips and limited expansion.",
     engineeringDecisions:
-      "Upgraded distribution boards with modern circuit breakers and surge protective devices, rebalanced phase loads, and delivered clean conduit and surface wiring.",
+      "Rebuilt the distribution panel with properly rated breakers and surge protective devices, rebalanced single-phase loads, and labeled every outgoing circuit.",
     measuredResult:
-      "Eliminated nuisance outages, increased safe expansion capacity, and handed over fully tested, clearly documented circuits.",
+      "Eliminated nuisance trips, improved voltage stability across phases, and delivered full circuit documentation.",
     hardwareStack: [
       "Modern Multi-Way Distribution Board",
       "Surge Protective Devices (SPD) & MCB/RCBOs",
-      "Load Balancing & Phase Monitoring Gear",
+      "Phase Monitoring & Load Balancing Gear",
       "Code-Compliant Conduit & Copper Cabling",
     ],
     commissioningChecks: [
-      "Full circuit continuity, insulation, and earth testing",
-      "Clear circuit labeling and compliance handover docs",
+      "Circuit continuity, insulation, and earth loop testing",
+      "Permanent circuit directory mounted inside panel",
     ],
   },
   {
-    slug: "generator-ats-smart-automation",
-    title: "Generator Installation, Automatic Changeover & Smart Controls",
+    slug: "standby-generator-ats-integration",
+    title: "Standby Generator & Automatic Transfer Switch (ATS) Build",
     role: "Founder & Principal Engineer",
     location: "Ibadan, Lagos & Ogbomoso",
     category: "Commercial",
@@ -226,21 +227,21 @@ export const BUILDS: EngineeringBuild[] = [
     solarSpec: "Hybrid Integration",
     outcomeMetric: "Zero-Delay Transfer",
     summary:
-      "Standby generator integration (5 kVA to 500 kVA) with motorized automatic transfer switches, phase-failure protection, and smart lighting controls.",
+      "Automated standby generator and changeover panel built with contactors, motorized breakers, and phase-failure protection for zero manual switching.",
     constraints:
-      "Commercial and residential sites needed seamless automatic switching between utility grid, solar/inverter, and standby generators without manual intervention.",
+      "Commercial sites needed automatic transition between utility mains, solar/inverter backup, and standby generators without interrupting operations.",
     engineeringDecisions:
-      "Built contactor and motorized-breaker automatic changeover panels with adjustable timers and phase-failure protection, paired with hybrid inverter integration and smart remote-control lighting.",
+      "Engineered a custom ATS panel with adjustable start/cool-down timers, phase-failure protection, and clean hybrid inverter integration.",
     measuredResult:
-      "Seamless switchover the moment grid power fails, tested under full load and handed over with a Certificate of Compliance.",
+      "Seamless automatic transfer on outage, tested under full load and delivered with a Certificate of Compliance.",
     hardwareStack: [
-      "5 kVA – 500 kVA Standby Generator Setup",
+      "5 kVA – 500 kVA Standby Generator Integration",
       "Automatic Transfer Switch (ATS) Panel",
       "Phase-Failure Relay & Adjustable Timers",
-      "Smart Remote-Control Lighting & Energy Monitoring",
+      "Hybrid Inverter & Smart Lighting Controls",
     ],
     commissioningChecks: [
-      "Full-load automatic transfer test between mains, solar, and generator",
+      "Full-load mains-to-generator and solar transfer test",
       "Certificate of Compliance issued at handover",
     ],
   },
