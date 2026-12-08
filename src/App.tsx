@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X, Zap } from "lucide-react";
+import { ArrowUpRight, Menu, RotateCcw, X, Zap } from "lucide-react";
 import { useLivePortfolio } from "./data/useLivePortfolio";
 import { MultiPagePersonal, type PersonalPageRoute } from "./pages/MultiPagePersonal";
 import { SolarBusLayer, type SolarStage } from "./components/SolarBusLayer";
+import { StudioChrome } from "./components/StudioMotion";
 
 const VALID_PAGES: PersonalPageRoute[] = [
   "home",
@@ -43,6 +44,20 @@ export default function App() {
   const [page, setPage] = useState<PersonalPageRoute>(initial.page);
   const [buildSlug, setBuildSlug] = useState<string | null>(initial.slug);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 32);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [page, buildSlug]);
 
   const [solarStage, setSolarStage] = useState<SolarStage>(0);
   const [energizedIds, setEnergizedIds] = useState<Set<string>>(new Set());
@@ -239,22 +254,33 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090D12] text-slate-100">
-      <header className="sticky top-0 z-40 border-b border-slate-800/90 bg-[#090D12]/95 backdrop-blur-md">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+    <div className="min-h-screen flex flex-col bg-[#06090D] text-slate-100">
+      <StudioChrome />
+      <header
+        className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+          isScrolled
+            ? "border-amber-500/30 bg-[#06090D]/80 backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
+            : "border-white/10 bg-[#06090D]/95 backdrop-blur-md"
+        }`}
+      >
+        <div
+          className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-all duration-300 ${
+            isScrolled ? "min-h-[56px]" : "min-h-[70px]"
+          }`}
+        >
           <button
             type="button"
             onClick={() => navigateMulti("home")}
             className="flex items-center gap-2.5 text-left cursor-pointer shrink-0"
           >
-            <div className="h-7 w-7 rounded-md bg-amber-500 text-slate-950 flex items-center justify-center">
+            <div className="h-8 w-8 rounded-md bg-amber-500 text-slate-950 flex items-center justify-center shadow-[0_0_20px_rgba(245,158,11,0.35)]">
               <Zap className="h-4 w-4 fill-current" />
             </div>
             <div>
-              <span className="block font-display text-sm font-extrabold text-white leading-none">
+              <span className="block font-display text-base font-extrabold uppercase tracking-wide text-white leading-none">
                 {profile.name}
               </span>
-              <span className="block font-mono text-[9.5px] uppercase tracking-wider text-slate-400 mt-0.5">
+              <span className="block font-mono text-[9.5px] uppercase tracking-widest text-amber-400/90 mt-0.5">
                 Solar &amp; Electrical Engineer
               </span>
             </div>
@@ -289,11 +315,17 @@ export default function App() {
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label="Toggle menu"
-            className="md:hidden rounded-lg border border-slate-800 p-1.5 text-slate-300 cursor-pointer"
+            className="md:hidden rounded-lg border border-white/15 p-1.5 text-slate-300 cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
+
+        <div
+          aria-hidden="true"
+          className="absolute left-0 bottom-0 h-[2px] w-full origin-left bg-gradient-to-r from-amber-600 via-amber-400 to-yellow-200 pointer-events-none"
+          style={{ transform: `scaleX(${scrollProgress.toFixed(4)})` }}
+        />
 
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-slate-800 bg-[#090D12] px-4 py-4 space-y-2">
@@ -344,20 +376,30 @@ export default function App() {
         />
       </main>
 
-      <footer className="bg-[#06090D] border-t border-slate-800/90 text-slate-500 pt-8 pb-20 sm:pb-10">
+      <footer className="bg-[#05070B] border-t border-white/10 text-slate-400 pt-8 pb-20 sm:pb-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4 text-xs">
           <span>
             © {new Date().getFullYear()} {profile.fullName} · {profile.title}
           </span>
-          <a
-            href={profile.companyUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-amber-400 hover:text-amber-300"
-          >
-            {profile.companyName}
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={handleReplay}
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-slate-400 hover:text-amber-300 transition cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Replay Build
+            </button>
+            <a
+              href={profile.companyUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-amber-400 hover:text-amber-300"
+            >
+              {profile.companyName}
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
       </footer>
     </div>

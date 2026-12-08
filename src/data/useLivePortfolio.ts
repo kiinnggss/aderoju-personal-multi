@@ -9,6 +9,11 @@ import {
   type CareerMilestone,
   type EngineeringBuild,
 } from "./personalData";
+import {
+  INVERTER_BANK_IMG,
+  PORTRAIT_IMG,
+  resolvePortfolioImage,
+} from "./bundledAssets";
 
 const STORAGE_KEY = "aderoju_cms_demo_v4";
 
@@ -67,7 +72,7 @@ export interface LivePortfolioData {
   isSyncedFromCms: boolean;
 }
 
-const DEFAULT_PORTRAIT = "./images/aderoju-portrait.png";
+const DEFAULT_PORTRAIT = PORTRAIT_IMG;
 
 function readLiveData(): LivePortfolioData {
   try {
@@ -116,7 +121,7 @@ function readLiveData(): LivePortfolioData {
             location: b.location || profile.location,
             category: b.category || "Solar",
             year: b.year || "2026",
-            image: b.image || "./images/hero-inverter-wall.jpg",
+            image: resolvePortfolioImage(b.image, INVERTER_BANK_IMG),
             inverterSpec: b.inverterSpec || "Hybrid Inverter",
             storageSpec: b.storageSpec || "LiFePO4 Storage",
             solarSpec: b.solarSpec || "Solar Array",
@@ -161,7 +166,7 @@ function readLiveData(): LivePortfolioData {
 
     return {
       profile,
-      portraitUrl: p.portraitUrl || DEFAULT_PORTRAIT,
+      portraitUrl: resolvePortfolioImage(p.portraitUrl, DEFAULT_PORTRAIT),
       metrics,
       builds: builds.length > 0 ? builds : BUILDS,
       milestones,

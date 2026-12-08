@@ -23,9 +23,11 @@ import {
   type BuildCategory,
   type EngineeringBuild,
 } from "../data/personalData";
+import { HERO_SOLAR_IMG } from "../data/bundledAssets";
 import { useLivePortfolio } from "../data/useLivePortfolio";
 import { CircuitBlock } from "../components/CircuitBlock";
 import { SizingSandbox } from "../components/SizingSandbox";
+import { FieldPhotoAccordion, SpotlightCard } from "../components/StudioMotion";
 
 export interface CircuitControl {
   isEnergized: (id: string) => boolean;
@@ -139,10 +141,13 @@ export function MultiPagePersonal({
         >
           <section className="py-14 bg-[#0C1118] border-t border-slate-800">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-              <div className="rounded-2xl overflow-hidden border border-slate-800 mb-12 bg-slate-950">
+              <div className="rounded-2xl overflow-hidden border border-white/15 mb-12 bg-slate-950">
                 <img
                   src={build.image}
                   alt={build.title}
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   className="w-full max-h-[500px] object-cover"
                 />
               </div>
@@ -242,36 +247,44 @@ export function MultiPagePersonal({
           energized={circuits.isEnergized("mp-home-hero")}
           active={circuits.isActive("mp-home-hero")}
         >
-          <section className="bg-[#090D12] spec-grid-bg">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20">
+          <section className="relative overflow-hidden bg-[#06090D] spec-grid-bg">
+            <div aria-hidden="true" className="hero-shafts pointer-events-none absolute inset-0" />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute -right-10 top-6 font-display text-[120px] sm:text-[190px] font-extrabold uppercase leading-none tracking-tight text-white/[0.025]"
+            >
+              230V · 50Hz
+            </div>
+            <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20">
               <div className="grid lg:grid-cols-12 gap-10 items-center">
                 <div className="lg:col-span-7">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-amber-300 mb-6">
-                    {PROFILE.subtitle} · {PROFILE.location}
+                  <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-amber-500/10 px-3.5 py-1 text-[11px] font-mono uppercase tracking-wider text-amber-300 mb-6 backdrop-blur-sm">
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                    {PROFILE.subtitle}
                   </div>
-                  <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.06] mb-4">
+                  <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold uppercase text-white leading-[0.98] mb-4">
                     {PROFILE.fullName}
                   </h1>
-                  <p className="font-mono text-xs sm:text-base text-amber-400 mb-5">
-                    {PROFILE.title}
+                  <p className="font-mono text-xs sm:text-sm uppercase tracking-widest text-amber-400 mb-5">
+                    {PROFILE.title} · Field-Commissioned Since 2018
                   </p>
-                  <p className="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-7">
+                  <p className="text-sm sm:text-base lg:text-[17px] text-slate-300 leading-relaxed max-w-2xl mb-8">
                     {PROFILE.bio}
                   </p>
                   <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                     <button
                       type="button"
                       onClick={() => onNavigate("builds")}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-400 transition cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_10px_28px_rgba(245,158,11,0.24)] hover:bg-amber-400 transition cursor-pointer"
                     >
-                      Selected Builds
+                      Inspect Engineering Builds
                       <ArrowRight className="h-4 w-4" />
                     </button>
                     <a
                       href={PROFILE.companyUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-100 hover:border-amber-500/60 transition"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-3.5 text-sm font-semibold text-slate-100 hover:border-amber-400/60 transition"
                     >
                       Visit {PROFILE.companyName}
                       <ArrowUpRight className="h-4 w-4 text-amber-400" />
@@ -280,13 +293,17 @@ export function MultiPagePersonal({
                 </div>
 
                 <div className="lg:col-span-5">
-                  <div className="relative mx-auto max-w-[320px] sm:max-w-md lg:max-w-none rounded-2xl overflow-hidden border border-slate-800 bg-[#0E141B] shadow-2xl">
+                  <div className="relative mx-auto max-w-[320px] sm:max-w-md lg:max-w-none rounded-2xl overflow-hidden border border-white/15 bg-[#0C1219] shadow-[0_24px_64px_rgba(0,0,0,0.6)]">
                     <img
                       src={portraitUrl}
                       alt={PROFILE.fullName}
+                      loading="eager"
+                      decoding="sync"
+                      fetchPriority="high"
                       className="w-full aspect-[4/5] object-cover object-top"
                     />
-                    <div className="absolute bottom-3 left-3 right-3 rounded-xl border border-white/10 bg-[#090D12]/90 backdrop-blur-md p-3 flex items-center justify-between gap-2">
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#06090D]/90 via-[#06090D]/30 to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3 rounded-xl border border-white/15 bg-[#06090D]/88 backdrop-blur-md p-3 flex items-center justify-between gap-2">
                       <div className="min-w-0">
                         <p className="font-mono text-[10px] uppercase text-amber-400 truncate">
                           Founder &amp; CEO
@@ -295,7 +312,7 @@ export function MultiPagePersonal({
                           {PROFILE.companyName}
                         </p>
                       </div>
-                      <span className="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300 shrink-0">
+                      <span className="rounded bg-emerald-500/15 border border-emerald-400/35 px-2 py-0.5 font-mono text-[10px] text-emerald-300 shrink-0">
                         EST. 2018
                       </span>
                     </div>
@@ -303,12 +320,20 @@ export function MultiPagePersonal({
                 </div>
               </div>
 
-              <div className="mt-14 pt-8 border-t border-slate-800/90 grid grid-cols-2 lg:grid-cols-4 gap-6">
-                {METRICS.map((m) => (
-                  <div key={m.label}>
-                    <p className="font-mono text-2xl font-bold text-white">{m.value}</p>
-                    <p className="text-xs sm:text-sm text-slate-400 mt-1">{m.label}</p>
-                  </div>
+              <div className="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                {METRICS.map((m, idx) => (
+                  <SpotlightCard
+                    key={m.label}
+                    className="rounded-xl border border-white/10 bg-white/[0.025] p-4 sm:p-5"
+                  >
+                    <p className="font-mono text-[10px] uppercase tracking-widest text-amber-400/80 mb-1">
+                      0{idx + 1}
+                    </p>
+                    <p className="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white leading-none">
+                      {m.value}
+                    </p>
+                    <p className="text-xs sm:text-sm text-slate-400 mt-1.5">{m.label}</p>
+                  </SpotlightCard>
                 ))}
               </div>
             </div>
@@ -344,18 +369,18 @@ export function MultiPagePersonal({
                 {DISCIPLINES.map((d, idx) => {
                   const Icon = DISCIPLINE_ICONS[idx % DISCIPLINE_ICONS.length];
                   return (
-                    <div
+                    <SpotlightCard
                       key={d.id}
-                      className="rounded-xl border border-slate-800 bg-[#090D12] p-5"
+                      className="rounded-xl border border-white/10 bg-[#06090D] p-5 hover:border-amber-400/35 transition"
                     >
-                      <div className="h-9 w-9 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-400 flex items-center justify-center mb-4">
+                      <div className="h-9 w-9 rounded-lg bg-amber-500/10 border border-amber-400/30 text-amber-400 flex items-center justify-center mb-4">
                         <Icon className="h-4 w-4" />
                       </div>
-                      <h3 className="text-base font-bold text-white mb-2">{d.title}</h3>
+                      <h3 className="text-lg font-bold uppercase text-white mb-2">{d.title}</h3>
                       <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
                         {d.summary}
                       </p>
-                    </div>
+                    </SpotlightCard>
                   );
                 })}
               </div>
@@ -399,6 +424,9 @@ export function MultiPagePersonal({
                       <img
                         src={b.image}
                         alt={b.title}
+                        loading="eager"
+                        decoding="sync"
+                        fetchPriority="high"
                         className="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500"
                       />
                     </div>
@@ -468,18 +496,20 @@ export function MultiPagePersonal({
           energized={circuits.isEnergized("mp-builds-hero")}
           active={circuits.isActive("mp-builds-hero")}
         >
-          <section className="bg-[#090D12] spec-grid-bg py-14">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <section className="relative overflow-hidden bg-[#06090D] spec-grid-bg py-14">
+            <div aria-hidden="true" className="hero-shafts pointer-events-none absolute inset-0" />
+            <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
               <p className="font-mono text-xs uppercase tracking-widest text-amber-400 mb-2">
-                Selected Builds
+                Selected Builds &amp; Field Archive
               </p>
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-white max-w-3xl mb-4">
+              <h1 className="text-4xl sm:text-5xl font-extrabold uppercase text-white max-w-3xl mb-4">
                 Engineering project logs.
               </h1>
-              <p className="text-slate-400 max-w-2xl">
-                Open any build to inspect site constraints, architecture choices, hardware stack,
-                and commissioning sign-off checks.
+              <p className="text-slate-400 max-w-2xl mb-10">
+                Inspect real field installations below, or open any build log for site constraints,
+                architecture choices, hardware stack, and commissioning sign-off checks.
               </p>
+              <FieldPhotoAccordion />
             </div>
           </section>
         </CircuitBlock>
@@ -520,6 +550,9 @@ export function MultiPagePersonal({
                       <img
                         src={build.image}
                         alt={build.title}
+                        loading="eager"
+                        decoding="sync"
+                        fetchPriority="high"
                         className="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500"
                       />
                       <span className="absolute top-3 left-3 rounded bg-slate-950/90 px-2.5 py-1 font-mono text-[10px] uppercase text-amber-400">
@@ -626,32 +659,16 @@ export function MultiPagePersonal({
               </div>
 
               <div className="lg:col-span-5 space-y-6">
-                {portraitUrl ? (
-                  <div className="rounded-2xl overflow-hidden border border-slate-800 bg-[#090D12]">
-                    <img
-                      src={portraitUrl}
-                      alt={PROFILE.fullName}
-                      className="w-full aspect-[4/5] object-cover"
-                    />
-                  </div>
-                ) : (
-                  <div className="rounded-2xl border border-dashed border-slate-700 bg-[#090D12] p-6 flex items-center gap-4">
-                    <div className="h-14 w-14 rounded-xl border border-amber-500/30 bg-amber-500/10 flex items-center justify-center font-display text-lg font-bold text-amber-400 shrink-0">
-                      EA
-                    </div>
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-amber-400">
-                        Portrait Slot
-                      </p>
-                      <p className="text-sm font-semibold text-white">
-                        {PROFILE.fullName} · Real Headshot
-                      </p>
-                      <p className="text-xs text-slate-400 mt-0.5">
-                        Upload your headshot in the Admin Studio to display it here.
-                      </p>
-                    </div>
-                  </div>
-                )}
+                <div className="rounded-2xl overflow-hidden border border-white/15 bg-[#06090D]">
+                  <img
+                    src={HERO_SOLAR_IMG}
+                    alt="Solar field installation by Aderoju Energy Systems LTD"
+                    loading="eager"
+                    decoding="sync"
+                    fetchPriority="high"
+                    className="w-full aspect-[4/4] object-cover"
+                  />
+                </div>
 
                 <div className="rounded-2xl border border-slate-800 bg-[#090D12] p-6">
                   <div className="flex items-center gap-2 text-amber-400 mb-4">

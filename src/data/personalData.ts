@@ -1,3 +1,10 @@
+import {
+  ATS_CHANGEOVER_IMG,
+  HYBRID_SOLAR_IMG,
+  INVERTER_BANK_IMG,
+  SWITCHBOARD_IMG,
+} from "./bundledAssets";
+
 export type BuildCategory = "Solar" | "Inverters" | "Electrical" | "Commercial";
 
 export interface EngineeringBuild {
@@ -128,7 +135,7 @@ export const BUILDS: EngineeringBuild[] = [
     location: "Ibadan & Lagos, Nigeria",
     category: "Solar",
     year: "2026",
-    image: "./images/real-hybrid-solar.jpg",
+    image: HYBRID_SOLAR_IMG,
     inverterSpec: "Hybrid MPPT",
     storageSpec: "Lithium Storage",
     solarSpec: "Rooftop PV Array",
@@ -159,7 +166,7 @@ export const BUILDS: EngineeringBuild[] = [
     location: "New Garage, Ibadan & Oyo State",
     category: "Inverters",
     year: "2026",
-    image: "./images/real-inverter-bank.jpg",
+    image: INVERTER_BANK_IMG,
     inverterSpec: "Pure Sine Inverter",
     storageSpec: "Lithium / Tubular",
     solarSpec: "Solar-Ready Bus",
@@ -190,7 +197,7 @@ export const BUILDS: EngineeringBuild[] = [
     location: "Ibadan, Lagos & Abeokuta",
     category: "Electrical",
     year: "2025",
-    image: "./images/real-switchboard.jpg",
+    image: SWITCHBOARD_IMG,
     inverterSpec: "DB Retrofit",
     storageSpec: "Class-II SPD",
     solarSpec: "Balanced Phases",
@@ -221,7 +228,7 @@ export const BUILDS: EngineeringBuild[] = [
     location: "Ibadan, Lagos & Ogbomoso",
     category: "Commercial",
     year: "2025",
-    image: "./images/real-ats-changeover.jpg",
+    image: ATS_CHANGEOVER_IMG,
     inverterSpec: "5–500 kVA ATS",
     storageSpec: "Phase Protection",
     solarSpec: "Hybrid Integration",
