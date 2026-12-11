@@ -268,7 +268,7 @@ export function MultiPagePersonal({
                   <p className="font-mono text-xs sm:text-sm uppercase tracking-widest text-amber-400 mb-5">
                     {PROFILE.title} · Field-Commissioned Since 2018
                   </p>
-                  <p className="text-sm sm:text-base lg:text-[17px] text-slate-300 leading-relaxed max-w-2xl mb-8">
+                  <p className="text-sm sm:text-base lg:text-[17px] text-slate-300 leading-relaxed max-w-[64ch] mb-8">
                     {PROFILE.bio}
                   </p>
                   <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
@@ -569,19 +569,19 @@ export function MultiPagePersonal({
                       <p className="text-sm text-slate-600 mb-5">{build.summary}</p>
                       <div className="grid grid-cols-3 gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-xs mb-4">
                         <div>
-                          <span className="block text-[10px] uppercase text-slate-400">
+                          <span className="block text-[10px] uppercase text-slate-600">
                             Inverter
                           </span>
                           <span className="font-semibold text-slate-900">{build.inverterSpec}</span>
                         </div>
                         <div>
-                          <span className="block text-[10px] uppercase text-slate-400">
+                          <span className="block text-[10px] uppercase text-slate-600">
                             Storage
                           </span>
                           <span className="font-semibold text-slate-900">{build.storageSpec}</span>
                         </div>
                         <div>
-                          <span className="block text-[10px] uppercase text-slate-400">
+                          <span className="block text-[10px] uppercase text-slate-600">
                             Outcome
                           </span>
                           <span className="font-semibold text-emerald-700">
@@ -634,7 +634,7 @@ export function MultiPagePersonal({
           <section className="py-14 bg-[#0C1118] border-t border-slate-800">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
               <div className="lg:col-span-7">
-                <p className="text-slate-300 leading-relaxed mb-10">{PROFILE.extendedBio}</p>
+                <p className="text-slate-300 leading-relaxed max-w-[64ch] mb-10">{PROFILE.extendedBio}</p>
                 <div className="space-y-8 border-l border-slate-800 pl-6">
                   {CAREER_TIMELINE.map((item) => (
                     <div key={item.period} className="relative">
